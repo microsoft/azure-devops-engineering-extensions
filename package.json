@@ -10,7 +10,7 @@
     "deps:prune:tasks": "glob-exec --parallel --foreach \"Extensions/emailReportTask/Tasks/emailReportTask/*/tsconfig.json\" -- \"cd {{file.dir}} && npm prune --production --no-update-notifier --no-progress\"",
     "webpack": "webpack --config webpack.config.js --progress",
     "compile": "npm run compile:tasks",
-    "compile:tasks": "glob-exec \"Extensions/emailReportTask/Tasks/emailReportTask/*/tsconfig.json\" -- \"tsc -b {{files.join(' ')}}\"",
+    "compile:tasks": "glob-exec \"Extensions/emailReportTask/Tasks/emailReportTask/!(emailReportTaskV2)/tsconfig.json\" -- \"tsc -b {{files.join(' ')}}\" && node Extensions/emailReportTask/Tasks/emailReportTask/emailReportTaskV2/node_modules/typescript/bin/tsc -b Extensions/emailReportTask/Tasks/emailReportTask/emailReportTaskV2/tsconfig.json",
     "package:dev": "tfx extension create --rev-version --manifest-globs azure-devops-extension.json task.json --overrides-file ./configs/dev.json --root ./dist",
     "package:release": "tfx extension create --rev-version --manifest-globs azure-devops-extension.json task.json --overrides-file ./configs/release.json --root ./dist",
     "build": "npm run prebuild && npm run deps:npm:tasks && npm run compile",

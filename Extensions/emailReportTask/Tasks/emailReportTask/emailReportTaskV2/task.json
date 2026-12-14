@@ -13,7 +13,7 @@
   "version": {
     "Major": 2,
     "Minor": 0,
-    "Patch": 1
+    "Patch": 2
   },
   "groups": [
     {
@@ -238,7 +238,7 @@
       "target": "index.js",
       "argumentFormat": ""
     },
-    "Node26": {
+    "Node24": {
       "target": "index.js",
       "argumentFormat": ""
     }

@@ -85,7 +85,7 @@ export class ReleaseReport extends Report {
       return false;
     }
 
-    if (lastId > this.release.id) {
+    if (this.lastCompletedRelease.id > this.release.id) {
       // We are in a situation where current build completed latter compared to the newer one
       // Newer one would have already evaluated the failures and sent a mail to committers anyway
       // No need to send mail again because there won't be any committers in this mail as associated changes are already evaluated by newer

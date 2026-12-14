@@ -60,7 +60,7 @@ export class TelemetryLogger {
     });
   }
 
-  public static LogModulePerf(moduleName: string, timeTaken: number, numRetries: Number = 0) {
+  public static LogModulePerf(moduleName: string, timeTaken: number, numRetries: number = 0) {
     const timeTakenString = timeTaken.toFixed(2);
     if (numRetries < 1) {
       this.logTelemetry({
