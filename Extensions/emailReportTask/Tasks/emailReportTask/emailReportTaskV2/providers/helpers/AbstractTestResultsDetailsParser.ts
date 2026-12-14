@@ -1,6 +1,5 @@
 import { TestResultsDetails, TestResultsDetailsForGroup, AggregatedResultsByOutcome, TestOutcome, TestCaseResult } from "azure-devops-node-api/interfaces/TestInterfaces";
 import { TestSummaryItemModel } from "../../model/testresults/TestSummaryItemModel";
-import { isNullOrUndefined } from "util";
 import { TimeFormatter } from "../../model/helpers/TimeFormatter";
 
 export abstract class AbstractTestResultsDetailsParser {
@@ -24,7 +23,7 @@ export abstract class AbstractTestResultsDetailsParser {
     for (let item in TestOutcome) {
       if (!isNaN(Number(item))) {
         const resultsByOutCome = resultsForGroup.resultsCountByOutcome[Number(item)];
-        if (!isNullOrUndefined(resultsByOutCome)) {
+        if (resultsByOutCome != null) {
           summaryItem.$testCountByOutcome.set(resultsByOutCome.outcome, resultsByOutCome.count);
           duration += TimeFormatter.ConvertTimeStringToMilliSeconds(resultsByOutCome.duration);
         }
@@ -42,6 +41,6 @@ export abstract class AbstractTestResultsDetailsParser {
 
   // // HACK
   // private isMatch(result: TestCaseResult, outcome: TestOutcome, outcomeString: string): boolean {
-  //   return (!isNullOrUndefined(result.outcome) && result.outcome == outcome.toString() && outcomeString == result.outcome.toLowerCase());
+  //   return (result.outcome != null && result.outcome == outcome.toString() && outcomeString == result.outcome.toLowerCase());
   // }
 }

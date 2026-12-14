@@ -1,7 +1,6 @@
 import { MailConfiguration } from "../../config/mail/MailConfiguration";
 import { Report } from "../Report";
 import { RecipientsConfiguration } from "../../config/mail/RecipientsConfiguration";
-import { isNullOrUndefined } from "util";
 import { IdentityRef } from "azure-devops-node-api/interfaces/common/VSSInterfaces";
 import { StringUtils } from "../../utils/StringUtils";
 import { TestOutcome } from "azure-devops-node-api/interfaces/TestInterfaces";
@@ -45,12 +44,12 @@ export class MailAddressViewModel {
     }
 
     if (recipientsConfiguration.$includeCreatedBy) {
-      if (!isNullOrUndefined(report.createdBy)) {
+      if (report.createdBy != null) {
         addressHashSet.add(report.createdBy.uniqueName);
       }
     }
 
-    if(!isNullOrUndefined(recipientsConfiguration.$defaultRecipients)) {
+    if(recipientsConfiguration.$defaultRecipients != null) {
       recipientsConfiguration.$defaultRecipients.split(";").forEach(a => addressHashSet.add(a));
     }
     return this.filterValidMailAddresses(addressHashSet);
@@ -58,7 +57,7 @@ export class MailAddressViewModel {
 
   private getFailedTestOwners(report: Report): string[] {
     var mailAddresses: string[] = [];
-    if (!isNullOrUndefined(report.$failedTestOwners)) {
+    if (report.$failedTestOwners != null) {
       report.$failedTestOwners.forEach(identity => {
         var mailAddress = this.getMailAddressFromIdentityRef(identity);
         if (!StringUtils.isNullOrWhiteSpace(mailAddress)) {
@@ -84,7 +83,7 @@ export class MailAddressViewModel {
           tr.forEach(tr => {
             tr.associatedBugs.forEach(bug => {
               const bugState = bug.fields["System.State"] as string;
-              if (!isNullOrUndefined(bugState) && bugState.toLowerCase() == "Active".toLowerCase()) {
+              if (bugState != null && bugState.toLowerCase() == "Active".toLowerCase()) {
                 bugOwners.push(bug.fields["System.AssignedTo"]);
               }
             });
@@ -99,7 +98,7 @@ export class MailAddressViewModel {
 
   private getChangesetOwners(associatedChanges: ChangeModel[]): string[] {
     var mailAddresses: string[] = [];
-    if (!isNullOrUndefined(associatedChanges) && associatedChanges.length < 1) {
+    if (associatedChanges != null && associatedChanges.length < 1) {
       console.log("No changeset owner mail addresses");
       return mailAddresses;
     }

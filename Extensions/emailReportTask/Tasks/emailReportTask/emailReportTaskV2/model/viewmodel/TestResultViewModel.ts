@@ -9,7 +9,6 @@ import { DisplayNameHelper } from "../../utils/DisplayNameHelper";
 import { ReleaseReferenceViewModel } from "./ReleaseReferenceViewModel";
 import { PipelineType } from "../../config/pipeline/PipelineType";
 import { BuildReferenceViewModel } from "./BuildReferenceViewModel";
-import { isNullOrUndefined } from "util";
 
 export class TestResultViewModelWrapper {
   public TestResultViewModel: TestResultViewModel[];
@@ -66,12 +65,12 @@ export class TestResultViewModel {
       }
     }
 
-    if(isNullOrUndefined(result.durationInMs)) {
-      if(!isNullOrUndefined(result.startedDate) && !isNullOrUndefined(result.completedDate)) {
+    if(result.durationInMs == null) {
+      if(result.startedDate != null && result.completedDate != null) {
         result.durationInMs = result.completedDate.getTime() - result.startedDate.getTime();
       }
 
-      if(isNullOrUndefined(result.durationInMs) || result.durationInMs < 0) {
+      if(result.durationInMs == null || result.durationInMs < 0) {
         // unknown duration - assume test didn't run instead of displaying "Undefined/NaN" in email
         result.durationInMs = 0;
       }

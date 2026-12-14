@@ -3,7 +3,6 @@ import { PipelineConfiguration } from "../../config/pipeline/PipelineConfigurati
 import { TimeFormatter } from "../helpers/TimeFormatter";
 import { TestResultSummary, TestOutcome } from "azure-devops-node-api/interfaces/TestInterfaces";
 import { TestResultsHelper } from "../helpers/TestResultsHelper";
-import { isNullOrUndefined } from "util";
 
 export class TestResultSummaryViewModel {
   public static readonly MaxSupportedPriority = 2;
@@ -33,8 +32,8 @@ export class TestResultSummaryViewModel {
     else if (summary != null) {
       const passedAnalysis = summary.aggregatedResultsAnalysis.resultsByOutcome[TestOutcome.Passed];
       const failedAnalysis = summary.aggregatedResultsAnalysis.resultsByOutcome[TestOutcome.Failed];
-      this.PassedTests = isNullOrUndefined(passedAnalysis) ? 0 : passedAnalysis.count;
-      this.FailedTests = isNullOrUndefined(failedAnalysis) ? 0 : failedAnalysis.count;
+      this.PassedTests = passedAnalysis == null ? 0 : passedAnalysis.count;
+      this.FailedTests = failedAnalysis == null ? 0 : failedAnalysis.count;
       this.TotalTests = summary.aggregatedResultsAnalysis.totalTests;
       this.OtherTests = this.TotalTests - this.PassedTests - this.FailedTests;
 

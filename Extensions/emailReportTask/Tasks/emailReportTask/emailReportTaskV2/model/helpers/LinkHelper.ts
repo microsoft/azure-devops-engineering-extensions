@@ -1,7 +1,6 @@
 import { PipelineConfiguration } from "../../config/pipeline/PipelineConfiguration";
 import { Artifact, ArtifactSourceReference } from "azure-devops-node-api/interfaces/ReleaseInterfaces";
 import { TestCaseResult } from "azure-devops-node-api/interfaces/TestInterfaces";
-import { isNullOrUndefined } from "util";
 import { PipelineType } from "../../config/pipeline/PipelineType";
 
 export class LinkHelper {

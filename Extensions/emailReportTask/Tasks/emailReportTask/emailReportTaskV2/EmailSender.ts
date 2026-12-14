@@ -3,7 +3,6 @@ import { MailConfiguration } from "./config/mail/MailConfiguration";
 import { MailAddressViewModel } from "./model/viewmodel/MailAddressViewModel";
 import { Report } from "./model/Report";
 import { MailError } from "./exceptions/MailError";
-import { isNullOrUndefined } from "util";
 const nodemailer = require("nodemailer");
 const url = require("url");
 
@@ -24,7 +23,7 @@ export class EmailSender implements IReportSender {
 
     const smtpHost = smtpUrl.hostname;
     let smtpPort = smtpUrl.port;
-    smtpPort = isNullOrUndefined(smtpUrl.port) ? 587 : smtpUrl.port;
+    smtpPort = smtpUrl.port == null ? 587 : smtpUrl.port;
 
     console.log(`Using HostName: ${smtpHost} and port: ${smtpPort}`);
 
@@ -73,7 +72,7 @@ export class EmailSender implements IReportSender {
       await transporter.sendMail({
         from: mailAddressViewModel.from,
         to: mailAddressViewModel.to.join(","),
-        cc: isNullOrUndefined(mailAddressViewModel.cc) || mailAddressViewModel.cc.length < 1 ? null : mailAddressViewModel.cc.join(","),
+        cc: mailAddressViewModel.cc == null || mailAddressViewModel.cc.length < 1 ? null : mailAddressViewModel.cc.join(","),
         subject: mailConfiguration.$mailSubject,
         html: message
       },

@@ -1,6 +1,5 @@
 import { Artifact } from "azure-devops-node-api/interfaces/ReleaseInterfaces";
 import { LinkHelper } from "../helpers/LinkHelper";
-import { isNullOrUndefined } from "util";
 import { PipelineConfiguration } from "../../config/pipeline/PipelineConfiguration";
 
 export class ArtifactViewModelWrapper {
@@ -21,14 +20,14 @@ export class ArtifactViewModel {
     this.Name = artifact.alias;
     this.IsPrimary = artifact.isPrimary;
 
-    if (!isNullOrUndefined(artifact.definitionReference)) {
-      if (!isNullOrUndefined(artifact.definitionReference.artifactSourceDefinitionUrl) &&
-        !isNullOrUndefined(artifact.definitionReference.artifactSourceDefinitionUrl.id)) {
+    if (artifact.definitionReference != null) {
+      if (artifact.definitionReference.artifactSourceDefinitionUrl != null &&
+        artifact.definitionReference.artifactSourceDefinitionUrl.id != null) {
         this.ArtifactDefinitionUrl = artifact.definitionReference.artifactSourceDefinitionUrl.id;
       }
 
-      if (!isNullOrUndefined(artifact.definitionReference.artifactSourceVersionUrl) &&
-        !isNullOrUndefined(artifact.definitionReference.artifactSourceVersionUrl.id)) {
+      if (artifact.definitionReference.artifactSourceVersionUrl != null &&
+        artifact.definitionReference.artifactSourceVersionUrl.id != null) {
         this.BuildSummaryUrl = artifact.definitionReference.artifactSourceVersionUrl.id;
       }
     }
@@ -36,6 +35,6 @@ export class ArtifactViewModel {
 
   private getArtifactInfo(artifact: Artifact, key: string): string {
     const sourceRef = artifact.definitionReference[key];
-    return isNullOrUndefined(sourceRef) ? null : sourceRef.name;
+    return sourceRef == null ? null : sourceRef.name;
   }
 }

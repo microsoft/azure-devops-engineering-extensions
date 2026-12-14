@@ -13,7 +13,6 @@ import { PipelineType } from "../../config/pipeline/PipelineType";
 import { ReportProvider } from "../../providers/ReportProvider";
 import { DataProviderFactory } from "../../providers/DataProviderFactory";
 import { HTMLReportCreator } from "../../htmlreport/HTMLReportCreator";
-import { isNullOrUndefined } from "util";
 import { EmailSender } from "../../EmailSender";
 import { TelemetryLogger } from "../../telemetry/TelemetryLogger";
 
@@ -76,7 +75,7 @@ async function run(): Promise<void> {
   reportManager.sendReportAsync(reportConfiguration);
 }
 
-if (isNullOrUndefined(accessKey)) {
+if (accessKey == null) {
   console.error("Set Environment Vars for AccessKey.");
 } else {
   run();

@@ -3,7 +3,6 @@ import { AbstractClient } from "./AbstractClient";
 import { IPipelineRestClient } from "./IPipelineRestClient";
 import { PipelineConfiguration } from "../../config/pipeline/PipelineConfiguration";
 import { ChangeModel } from "../../model/ChangeModel";
-import { isNullOrUndefined } from "util";
 
 export class ReleaseRestClient extends AbstractClient implements IPipelineRestClient {
 
@@ -48,7 +47,7 @@ export class ReleaseRestClient extends AbstractClient implements IPipelineRestCl
       sourceBranchFilter
     );
 
-    if (!isNullOrUndefined(releases) && releases.length > 0) {    
+    if (releases != null && releases.length > 0) {
       // Ideally, first one should be last completed one. Unless someone's running the report after the release has completed for some reason. 
       console.log(`Considering one of [${releases.map(r => r.id).join(",")}] as previous completed release for ${this.pipelineConfig.$pipelineId}`);
       for(let i = 0; i < releases.length; i++) {
@@ -59,7 +58,7 @@ export class ReleaseRestClient extends AbstractClient implements IPipelineRestCl
       }
     }
 
-    if (isNullOrUndefined(lastRelease)) {
+    if (lastRelease == null) {
       console.log(`Unable to fetch last completed release for release definition:${pipelineDefId} and environmentid: ${envDefId}`);
     } else if(lastRelease.id < this.pipelineConfig.$pipelineId) {
       return await releaseApi.getRelease(

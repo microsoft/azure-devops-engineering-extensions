@@ -2,7 +2,6 @@ import { ReleaseEnvironment } from "azure-devops-node-api/interfaces/ReleaseInte
 import { PipelineConfiguration } from "../../config/pipeline/PipelineConfiguration";
 import { LinkHelper } from "../helpers/LinkHelper";
 import { ReleaseEnvironmentViewModel } from "./ReleaseEnvironmentViewModel";
-import { isNullOrUndefined } from "util";
 
 export class ReleaseViewModel {
   public CurrentEnvironment: ReleaseEnvironmentViewModel;
@@ -27,7 +26,7 @@ export class ReleaseViewModel {
     }
 
     this.ReleaseId = releaseConfig.$pipelineId;
-    if(!isNullOrUndefined(currentEnvironment.release) && !isNullOrUndefined(currentEnvironment.release._links) && !isNullOrUndefined(currentEnvironment.release._links.web)) {
+    if(currentEnvironment.release != null && currentEnvironment.release._links != null && currentEnvironment.release._links.web != null) {
       this.ReleaseSummaryUrl = currentEnvironment.release._links.web.href;
     }
     this.ReleaseLogsLink = LinkHelper.getReleaseLogsTabLink(releaseConfig);

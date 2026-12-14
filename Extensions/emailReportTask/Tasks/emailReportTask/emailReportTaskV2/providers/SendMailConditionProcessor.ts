@@ -5,7 +5,6 @@ import { SendMailCondition } from "../config/report/SendMailCondition";
 import { PipelineConfiguration } from "../config/pipeline/PipelineConfiguration";
 import { ITestResultsClient } from "./restclients/ITestResultsClient";
 import { TestResultSummary, TestOutcome, TestCaseResult, TestResultsQuery } from "azure-devops-node-api/interfaces/TestInterfaces";
-import { isNullOrUndefined } from "util";
 import { TcmHelper } from "./tcmproviders/TcmHelper";
 import { TestResultsQueryImpl } from "./restclients/AbstractTestResultsClient";
 import { EnumUtils } from "../utils/EnumUtils";
@@ -60,7 +59,7 @@ export class SendMailConditionProcessor implements IPostProcessor {
     hasFailedTasks: boolean): Promise<boolean> {
 
     var hasPrevGotSameFailures = report.hasPrevGotSameFailures();
-    if (!isNullOrUndefined(hasPrevGotSameFailures) && hasPrevGotSameFailures) {
+    if (hasPrevGotSameFailures != null && hasPrevGotSameFailures) {
       return hasPrevGotSameFailures;
     }
 
@@ -71,7 +70,7 @@ export class SendMailConditionProcessor implements IPostProcessor {
 
     if (hasTestFailures) {
       var prevConfig = report.getPrevConfig(config);
-      if(isNullOrUndefined(prevConfig)) {
+      if(prevConfig == null) {
         // we don't know anything about prev pipeline failures if we have no info - assume they are not same
         return false;
       }
@@ -115,7 +114,7 @@ export class SendMailConditionProcessor implements IPostProcessor {
 
   private getFailureCountFromSummary(testResultSummary: TestResultSummary): number {
     const failedOutcome = testResultSummary.aggregatedResultsAnalysis.resultsByOutcome[TestOutcome.Failed];
-    return !isNullOrUndefined(failedOutcome) ? failedOutcome.count : 0;
+    return failedOutcome != null ? failedOutcome.count : 0;
   }
 
   private async fetchFailedTestCaseIdsAsync(pipelineConfig: PipelineConfiguration): Promise<number[]> {

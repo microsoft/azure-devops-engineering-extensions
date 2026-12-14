@@ -5,7 +5,6 @@ import { TestSummaryGroupModel } from "./testresults/TestSummaryGroupModel";
 import { TestResultSummary, AggregatedResultsByOutcome, TestOutcome } from "azure-devops-node-api/interfaces/TestInterfaces";
 import { TestResultsGroupModel } from "./testresults/TestResultGroupModel";
 import { PipelineConfiguration } from "../config/pipeline/PipelineConfiguration";
-import { isNullOrUndefined } from "util";
 import { ArtifactViewModel } from "./viewmodel/ArtifactViewModel";
 import { BuildReferenceViewModel } from "./viewmodel/BuildReferenceViewModel";
 import { ReleaseViewModel } from "./viewmodel/ReleaseViewModel";
@@ -113,7 +112,7 @@ export abstract class Report {
   public abstract getArtifactViewModels(config: PipelineConfiguration): ArtifactViewModel[];
 
   public hasFailedTests(includeOthersInTotal: boolean): boolean {
-    if (isNullOrUndefined(this.testResultSummary)) {
+    if (this.testResultSummary == null) {
       return false;
     }
 
@@ -136,7 +135,7 @@ export abstract class Report {
     const resultsByOutcome = this.testResultSummary.aggregatedResultsAnalysis.resultsByOutcome;
 
       let testsForOutcome = 0;
-      if (!isNullOrUndefined(resultsByOutcome) && !isNullOrUndefined(resultsByOutcome[outcome])) {
+      if (resultsByOutcome != null && resultsByOutcome[outcome] != null) {
         testsForOutcome += resultsByOutcome[outcome].count;
       }
 

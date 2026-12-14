@@ -14,7 +14,6 @@ import { IWorkItemClient } from "../restclients/IWorkItemClient";
 import { TestResultDetailsParserFactory } from "../helpers/TestResultDetailsParserFactory";
 import { ReportFactory } from "../../model/ReportFactory";
 import { AbstractTestResultsDetailsParser } from "../helpers/AbstractTestResultsDetailsParser";
-import { isNullOrUndefined } from "util";
 
 export class TestResultsDataProvider implements IDataProvider {
 
@@ -121,7 +120,7 @@ export class TestResultsDataProvider implements IDataProvider {
       const testResult = await this.testResultsClient.getTestResultById(Number.parseInt(resultIdObj.testRun.id), resultIdObj.id);
 
       // Remove flaky tests
-      if (isNullOrUndefined(testResult) || TcmHelper.isTestFlaky(testResult)) {
+      if (testResult == null || TcmHelper.isTestFlaky(testResult)) {
         continue;
       }
 

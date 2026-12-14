@@ -1,6 +1,5 @@
 import { Report } from "../Report";
 import { ReportConfiguration } from "../../config/ReportConfiguration";
-import { isNullOrUndefined } from "util";
 import { PipelineConfiguration } from "../../config/pipeline/PipelineConfiguration";
 import { TestOutcome, AggregatedResultsByOutcome } from "azure-devops-node-api/interfaces/TestInterfaces";
 import { LinkHelper } from "../helpers/LinkHelper";
@@ -75,7 +74,7 @@ export class EmailReportViewModel {
 
   private InitializePhases(report: Report): void {
     const phases: PhaseViewModel[] = [];
-    if (isNullOrUndefined(report.$phases) || report.$phases.length < 1) {
+    if (report.$phases == null || report.$phases.length < 1) {
       return;
     }
 
@@ -106,7 +105,7 @@ export class EmailReportViewModel {
   }
 
   private InitializeAssociatedChanges(report: Report, pipelineConfig: PipelineConfiguration): void {
-    if (!isNullOrUndefined(report.$associatedChanges) && report.$associatedChanges.length > 0) {
+    if (report.$associatedChanges != null && report.$associatedChanges.length > 0) {
       this.AssociatedChanges = new ChangeViewModelWrapper();
       this.AssociatedChanges.ChangeViewModel = [];
       report.$associatedChanges.forEach(associatedChange => {
@@ -118,7 +117,7 @@ export class EmailReportViewModel {
   private InitializeSummaryGroupViewModel(report: Report, reportConfiguration: ReportConfiguration): void {
     this.SummaryGroups = new TestSummaryGroupViewModelWrapper();
     this.SummaryGroups.TestSummaryGroupViewModel = [];
-    if (!isNullOrUndefined(report.$testSummaryGroups)) {
+    if (report.$testSummaryGroups != null) {
       report.$testSummaryGroups.forEach(summaryGroup => {
         reportConfiguration.$reportDataConfiguration.$groupTestSummaryBy.forEach(group => {
           if (summaryGroup.groupedBy == group) {
@@ -163,10 +162,10 @@ export class EmailReportViewModel {
     if (summary != null) {
 
       const passedTestsAggregation = report.testResultSummary.aggregatedResultsAnalysis.resultsByOutcome[TestOutcome.Passed];
-      passedTests = isNullOrUndefined(passedTestsAggregation) ? 0 : passedTestsAggregation.count;
+      passedTests = passedTestsAggregation == null ? 0 : passedTestsAggregation.count;
 
       const failedTestsAggregation = report.testResultSummary.aggregatedResultsAnalysis.resultsByOutcome[TestOutcome.Failed];
-      const failedTests = isNullOrUndefined(failedTestsAggregation) ? 0 : failedTestsAggregation.count;
+      const failedTests = failedTestsAggregation == null ? 0 : failedTestsAggregation.count;
 
       totalTests = summary.aggregatedResultsAnalysis.totalTests;
 

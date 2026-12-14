@@ -1,4 +1,3 @@
-import { isNullOrUndefined } from "util";
 
 export class TimeFormatter {
   static ConvertTimeStringToMilliSeconds(duration: string) : number {
@@ -49,7 +48,7 @@ export class TimeFormatter {
 
   public static FormatDurationStr(timeStr: string): string {
     let resultStr = "";
-    if (!isNullOrUndefined(timeStr)) {
+    if (timeStr != null) {
       // strip off milliseconds if any, and then split into hh:mm:ss
       const timeStrArray = timeStr.split(".")[0].split(":");
       if (timeStrArray.length != 3) {

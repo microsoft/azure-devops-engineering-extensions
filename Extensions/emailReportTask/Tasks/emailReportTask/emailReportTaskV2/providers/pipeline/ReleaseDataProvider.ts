@@ -15,7 +15,6 @@ import { ReleaseReport } from "../../model/ReleaseReport";
 import { ReportDataConfiguration } from "../../config/report/ReportDataConfiguration";
 import { ReportFactory } from "../../model/ReportFactory";
 import { RetryablePromise } from "../restclients/RetryablePromise";
-import { isNullOrUndefined } from "util";
 
 export class ReleaseDataProvider implements IDataProvider {
 
@@ -59,7 +58,7 @@ export class ReleaseDataProvider implements IDataProvider {
 
   private async getReleaseAsync(pipelineConfig: PipelineConfiguration): Promise<Release> {
     var release = await RetryablePromise.RetryAsync(async () => this.pipelineRestClient.getPipelineAsync(), "GetPipeline");
-    if(isNullOrUndefined(release)) {
+    if(release == null) {
       throw new DataProviderError(`Unable to find release with release id: ${pipelineConfig.$pipelineId}`);
     }
     return release as Release;

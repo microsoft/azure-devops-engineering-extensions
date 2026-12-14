@@ -13,7 +13,6 @@ import { BuildReport } from "../../model/BuildReport";
 import { IPipelineRestClient } from "../restclients/IPipelineRestClient";
 import { Build, TaskResult, TimelineRecord, IssueType } from "azure-devops-node-api/interfaces/BuildInterfaces";
 import { Timeline } from "azure-devops-node-api/interfaces/TaskAgentInterfaces";
-import { isNullOrUndefined } from "util";
 import { RetryablePromise } from "../restclients/RetryablePromise";
 import { DataProviderError } from "../../exceptions/DataProviderError";
 
@@ -46,7 +45,7 @@ export class BuildDataProvider implements IDataProvider {
 
   private async getBuildAsync(pipelineConfig: PipelineConfiguration): Promise<Build> {
     var build = await RetryablePromise.RetryAsync(async () => this.pipelineRestClient.getPipelineAsync(), "GetPipeline");
-    if(isNullOrUndefined(build)) {
+    if(build == null) {
       throw new DataProviderError(`Unable to find build with id: ${pipelineConfig.$pipelineId}`);
     }
     return build as Build;
@@ -65,7 +64,7 @@ export class BuildDataProvider implements IDataProvider {
             .map(j => {
               const tasksForThisJob = tasks.filter(t => t.parentId == j.id);
               const taskModels = tasksForThisJob.map(task => {
-                const issues: IssueModel[] = isNullOrUndefined(task.issues) || task.issues.length < 1 ? [] :
+                const issues: IssueModel[] = task.issues == null || task.issues.length < 1 ? [] :
                   task.issues.map(i => new IssueModel(i.type == IssueType.Error ? "Error" : "Warning", i.message));
                 return new TaskModel(task.name, this.getTaskState(task.result), issues, task.workerName, task.finishTime, task.startTime);
               });
@@ -74,7 +73,7 @@ export class BuildDataProvider implements IDataProvider {
           return new PhaseModel(
             phase.name, 
             jobModels,
-            isNullOrUndefined(phase.result) ? "Unknown" : phase.result.toString(),            
+            phase.result == null ? "Unknown" : phase.result.toString(),
             this.getOrder(phase));
         });
         return phaseModels;
@@ -108,6 +107,6 @@ export class BuildDataProvider implements IDataProvider {
     }
 
     private getOrder(timelineRecord: TimelineRecord) {
-      return isNullOrUndefined(timelineRecord.order) ? 0 : timelineRecord.order;
+      return timelineRecord.order == null ? 0 : timelineRecord.order;
     }
   }

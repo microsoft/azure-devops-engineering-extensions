@@ -1,7 +1,6 @@
 import { PipelineConfiguration } from "../../config/pipeline/PipelineConfiguration";
 import { BuildReference, Build } from "azure-devops-node-api/interfaces/BuildInterfaces";
 import { LinkHelper } from "../helpers/LinkHelper";
-import { isNullOrUndefined } from "util";
 
 export class BuildReferenceViewModel {
   public Id: string;
@@ -15,14 +14,14 @@ export class BuildReferenceViewModel {
     if(buildReference != null) {
       this.Id = buildReference.id.toString();
       this.Number = buildReference.buildNumber;
-      if(!isNullOrUndefined(buildReference._links) && !isNullOrUndefined(buildReference._links.web) && !isNullOrUndefined(buildReference._links.web.href)) {
+      if(buildReference._links != null && buildReference._links.web != null && buildReference._links.web.href != null) {
         this.Url = buildReference._links.web.href;
       }
     } else if (build != null) {
       this.Id = build.id.toString();
       this.Number = build.buildNumber;
       this.Branch = build.sourceBranch;
-      if(!isNullOrUndefined(build._links) && !isNullOrUndefined(build._links.web) && !isNullOrUndefined(build._links.web.href)) {
+      if(build._links != null && build._links.web != null && build._links.web.href != null) {
         this.Url = build._links.web.href;
       }
       this.DefinitionUrl = LinkHelper.getBuildDefinitionLinkById(build.definition.id, config);

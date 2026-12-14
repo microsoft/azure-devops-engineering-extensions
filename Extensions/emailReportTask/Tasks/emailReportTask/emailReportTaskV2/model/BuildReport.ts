@@ -1,6 +1,5 @@
 import { Build, Timeline, TaskResult, TimelineRecord } from "azure-devops-node-api/interfaces/BuildInterfaces";
 import { Report } from "./Report";
-import { isNullOrUndefined } from "util";
 import { PipelineConfiguration } from "../config/pipeline/PipelineConfiguration";
 import { ArtifactViewModel } from "./viewmodel/ArtifactViewModel";
 import { PipelineType } from "../config/pipeline/PipelineType";
@@ -55,7 +54,7 @@ export class BuildReport extends Report {
     // if both releases failed without executing any tasks, then they can be null 
     // otherwise, use name matching
     return (prevfailedTask == null && currentFailedTask == null)
-      || (!isNullOrUndefined(prevfailedTask) && !isNullOrUndefined(currentFailedTask) && prevfailedTask.name.toLowerCase() == currentFailedTask.name.toLowerCase());
+      || (prevfailedTask != null && currentFailedTask != null && prevfailedTask.name.toLowerCase() == currentFailedTask.name.toLowerCase());
   }
 
   public getPrevConfig(config: PipelineConfiguration): PipelineConfiguration {
