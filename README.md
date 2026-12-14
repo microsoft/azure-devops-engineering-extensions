@@ -43,6 +43,8 @@ To run unit tests (at root):
 npm test
 ```
 
+Jest runs the V1 email task, V2 email task, and pull request insights task as separate projects. Each project uses its own TypeScript configuration.
+
 To run PullRequestInsights task E2E w/o installing it on a pipeline: 
 
 ```

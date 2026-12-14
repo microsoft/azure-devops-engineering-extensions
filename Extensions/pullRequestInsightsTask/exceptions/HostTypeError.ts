@@ -4,6 +4,7 @@
 export class HostTypeError extends Error {
   constructor(message: string) {
     super(message);
+    Object.setPrototypeOf(this, HostTypeError.prototype);
     this.name = "HostTypeError";
   }
 }

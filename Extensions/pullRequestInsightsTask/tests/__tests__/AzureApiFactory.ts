@@ -14,6 +14,6 @@ describe("AzureApiFactory Tests", () => {
 
   test("AzureApiFactory throws error when hostType is not build or release", async () => {
     sinon.stub(data, "getHostType").returns("other");
-    expect(AzureApiFactory.create(data)).rejects.toThrow(HostTypeError);
+    await expect(AzureApiFactory.create(data)).rejects.toThrow(HostTypeError);
   });
 });
