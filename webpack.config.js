@@ -9,6 +9,10 @@ module.exports = {
     output: {
         path: __dirname + '/dist'
     },
+    // Task scripts and dependencies are copied as runtime files, not webpack bundles.
+    optimization: {
+        minimize: false
+    },
     plugins: [
         new CopyWebpackPlugin({
             patterns: [
