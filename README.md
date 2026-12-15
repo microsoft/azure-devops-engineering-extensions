@@ -1,5 +1,10 @@
 # Azure DevOps Engineering Marketplace Extensions
 
+> [!WARNING]
+> **This repository is deprecated and no longer maintained.**
+> It will be archived and made read-only. No further updates, bug fixes, or security patches will be made to the source in this repository, and new issues and pull requests are not being accepted.
+> The content below is kept for historical reference only.
+
 AzureDevOps Marketplace Extensions to do various engineering tasks.
 
 ## Email Report Task
@@ -18,12 +23,8 @@ Read more [here](Extensions/pullRequestInsights/README.md).
 
 # Contributing
 
-This project welcomes contributions and suggestions. Most contributions require you to agree to a
-Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us
-the rights to use your contribution. For details, visit https://cla.opensource.microsoft.com.
-When you submit a pull request, a CLA bot will automatically determine whether you need to provide
-a CLA and decorate the PR appropriately (e.g., status check, comment). Simply follow the instructions
-provided by the bot. You will only need to do this once across all repos using our CLA.
+This project is deprecated and is no longer accepting contributions.
+
 This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
 For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or
 contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
